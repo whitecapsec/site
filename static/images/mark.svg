@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 128 432 166" role="img" aria-label="whitecapsec">
-  <path fill="#F6F8F9" fill-rule="evenodd" d="M38 290 L146 210 L168 216 L192 190 L268 132 L328 180 L388 196 L462 290 Z M62 290 L440 290 L396 250 L344 214 L326 244 L246 162 L216 221 L188 214 L170 244 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 22" role="img" aria-label="whitecapsec">
+  <path d="M1 21 L10 9 L13 12.5 L19 2 L33 21Z" fill="#6E7C88"/>
+  <path d="M19 2 L25.6 11 L23.9 10.2 L22.4 11.9 L20.9 10.3 L19.3 12 L17.8 10.4 L16 11.6 L14.1 10.5Z" fill="#F6F8F9"/>
+  <path d="M19 2 L20.9 10.3 L22.4 11.9 L23.9 10.2 L25.6 11Z" fill="#D2DFE7"/>
+  <path d="M10 9 L12.6 12 L11.4 11.5 L10.2 12.8 L9 11.7 L7.45 12.4Z" fill="#F6F8F9"/>
 </svg>
