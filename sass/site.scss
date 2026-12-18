@@ -89,7 +89,9 @@ code { font-family: var(--mono); overflow-wrap: anywhere; }
 .chain small { display: block; font-family: var(--mono); font-size: 13px; opacity: .68; overflow-wrap: anywhere; }
 .rto { font-size: 14px; text-align: right; white-space: nowrap; }
 .fail .rto { color: var(--flare-soft); }
-.js .chain[data-animate] li { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .chain[data-animate] li { opacity: 0; }
+}
 .chain li.in { animation: drop .5s ease-out both; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .note { font-size: 13px; opacity: .6; margin: 12px 0 0; }
