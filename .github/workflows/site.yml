@@ -37,10 +37,20 @@ jobs:
         run: zola build
       - name: Check links
         run: zola check --skip-external-links
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      # Package the site ourselves so hidden paths such as /.well-known/
+      # cannot be dropped, then upload it under the name Pages deploys from.
+      - name: Package the site for Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          tar --dereference -cf "$RUNNER_TEMP/artifact.tar" -C public .
+          tar -tf "$RUNNER_TEMP/artifact.tar" | grep -q '^\./\.well-known/security\.txt$'
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: public
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
 
   deploy:
     needs: build
