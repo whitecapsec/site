@@ -1,4 +1,4 @@
-Contact: mailto:info@whitecapsec.com
+Contact: mailto:security@whitecapsec.com
 Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: en
 Canonical: https://www.whitecapsec.com/.well-known/security.txt

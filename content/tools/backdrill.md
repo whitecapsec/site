@@ -4,7 +4,7 @@ description = "Restore CI for backups: scheduled restore drills with checks, mea
 weight = 1
 [extra]
 status = "live"
-status_label = "v0.4, open source"
+status_label = "v0.5, open source"
 +++
 
 Backing up is solved; proving recovery is not. backdrill restores real snapshots on a schedule, checks that the data is actually usable, measures how long it took, and writes signed, hash-chained evidence that an auditor can verify without trusting anyone's dashboard.

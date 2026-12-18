@@ -4,7 +4,7 @@ description = "How we build, sign and secure our tools, and how to report a vuln
 +++
 ## Report a vulnerability
 
-Email **info@whitecapsec.com** with the details and, if you can, a way to reproduce it. Please do not open a public issue for a security problem. We will acknowledge your report, keep you informed while we fix it, and credit you in the advisory unless you ask us not to.
+Email **security@whitecapsec.com** with the details and, if you can, a way to reproduce it. Please do not open a public issue for a security problem. We will acknowledge your report, keep you informed while we fix it, and credit you in the advisory unless you ask us not to.
 
 Our machine-readable contact is at [/.well-known/security.txt](/.well-known/security.txt).
 

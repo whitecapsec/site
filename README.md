@@ -42,7 +42,6 @@ Until step 4, CI builds and checks every push but deploys nothing.
 
 ## Before launch
 
-- [ ] Publish `/attestations/restore-drill/v1/` and `/attestations/clean-point/v1/`, and switch backdrill's `predicateType` to them.
-- [ ] Sync backdrill's `docs/` into the site at each release tag.
-- [ ] Open Graph images.
-- [ ] Confirm the security contact address and the `Expires` date in `security.txt`.
+- [x] Publish `/attestations/restore-drill/v1/`, `/attestations/clean-point/v1/` and `/attestations/rekor-receipt/v1/`.
+- [x] Confirm the security contact (`security@whitecapsec.com`) and the `Expires` date in `security.txt`.
+- [ ] Open Graph images (optional; pages still render without them).
