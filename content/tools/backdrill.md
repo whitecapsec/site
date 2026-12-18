@@ -36,4 +36,6 @@ backdrill doctor -c /etc/backdrill/backdrill.toml
 backdrill run -c /etc/backdrill/backdrill.toml
 ```
 
-Prebuilt static Linux binaries, systemd units and Kubernetes manifests are in the install guide in the [backdrill repository](https://github.com/whitecapsec/backdrill).
+Prebuilt static Linux binaries, systemd units and Kubernetes manifests are covered in the install guide. The crate is on [crates.io](https://crates.io/crates/backdrill).
+
+The signed evidence formats are specified under [Evidence formats](/attestations/).

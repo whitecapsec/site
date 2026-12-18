@@ -19,7 +19,7 @@ bottom_footnotes = true
 
 [extra]
 github = "https://github.com/whitecapsec"
-backdrill_repo = "https://github.com/whitecapsec/backdrill"
+backdrill_crate = "https://crates.io/crates/backdrill"
 contact = "info@whitecapsec.com"
 nav = [
   { name = "Tools", path = "/tools/" },
