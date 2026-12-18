@@ -1,0 +1,8 @@
+<ol class="steps">
+ <li><div><b>Check the newest snapshot is fresh</b><p>The drill fails the RPO if the latest backup is older than your policy allows.</p></div></li>
+ <li><div><b>Pick what to restore</b><p>The latest snapshot plus a seeded random older one. The seed goes in the record, so anyone can recompute the choice.</p></div></li>
+ <li><div><b>Restore into a private scratch space</b><p>On this host, in a fresh container, or on a disaster-recovery host over SSH.</p></div></li>
+ <li><div><b>Prove the data is usable</b><p>Canary files, per-file SHA-256 manifests, entropy checks for encrypted files, a throwaway Postgres load with SQL assertions, or your own smoke test.</p></div></li>
+ <li><div><b>Time it against the RTO</b><p>Full restores are timed end to end. Sampled restores are marked partial and never claim an RTO.</p></div></li>
+ <li><div><b>Sign and chain the result</b><p>An in-toto statement in a DSSE envelope, linked to the previous drill and optionally anchored to a Rekor transparency log.</p></div></li>
+</ol>

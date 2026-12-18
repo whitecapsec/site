@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{%- set page_title = config.title -%}
+{%- if page and page.title %}{% set page_title = page.title ~ " | " ~ config.title %}
+{%- elif section and section.title and not section.path == "/" %}{% set page_title = section.title ~ " | " ~ config.title %}{% endif %}
+{%- set page_desc = config.description -%}
+{%- if page and page.description %}{% set page_desc = page.description %}
+{%- elif section and section.description %}{% set page_desc = section.description %}{% endif %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.title }}">
+<link rel="canonical" href="{{ current_url | safe }}">
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ get_url(path='fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+<script src="{{ get_url(path='js/site.js', cachebust=true) }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <nav class="wrap nav" aria-label="Main">
+  <a class="brand" href="{{ get_url(path='/') }}">
+   <img src="{{ get_url(path='images/mark.svg') }}" alt="" width="40" height="15">
+   whitecapsec <small>labs</small>
+  </a>
+  <ul>
+   {%- for item in config.extra.nav %}
+   <li><a href="{{ get_url(path=item.path) }}"{% if current_path and item.path in current_path %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+   {%- endfor %}
+   <li><a href="{{ config.extra.github }}">GitHub</a></li>
+  </ul>
+ </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock content %}
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <span>whitecapsec labs. Research and open-source security tools.</span>
+  <nav aria-label="Footer">
+   <a href="{{ get_url(path='/about/') }}">About</a>
+   <a href="{{ get_url(path='/trust/') }}">Security</a>
+   <a href="{{ config.extra.github }}">GitHub</a>
+   <span>{{ config.extra.contact }}</span>
+  </nav>
+ </div>
+</footer>
+</body>
+</html>

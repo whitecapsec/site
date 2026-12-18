@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+{%- set drills = [
+  ["Dec 17, 02:10", "f4b9938b", "sha256:9f2c…e41a", "RTO 17m 42s", true],
+  ["Dec 16, 02:10", "a71d03bc", "sha256:a71d…03bc", "RTO 18m 05s", true],
+  ["Dec 15, 02:10", "5e10c7d2", "sha256:5e10…77d2", "Postgres assertion failed", false],
+  ["Dec 14, 02:10", "c39a44f0", "sha256:c39a…44f0", "RTO 16m 58s", true]
+] -%}
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Prove your backups restore.</h1>
+   <p class="lede">backdrill restores real snapshots on a schedule, checks the data is usable, times it against your RTO and signs the result. When the auditor asks, you hand over evidence, not a green dashboard.</p>
+   <div class="install">
+    <code id="install-cmd">cargo install backdrill</code>
+    <button class="btn copy" type="button" data-copy="install-cmd">Copy</button>
+   </div>
+   <div class="ctas">
+    <a class="btn flare" href="#evidence">See a drill's evidence</a>
+    <a class="btn ghost" href="{{ get_url(path='/tools/backdrill/') }}">How a drill works</a>
+   </div>
+  </div>
+  <aside class="ledger" aria-label="Restore drill ledger">
+   <header><h2>orders-db · drill ledger</h2><span>Ed25519 signed, hash-chained</span></header>
+   <ol class="chain" data-animate>
+    {%- for d in drills %}
+    <li{% if not d[4] %} class="fail"{% endif %}><span class="dot" aria-hidden="true">{% if d[4] %}✓{% else %}!{% endif %}</span><div><b>{{ d[0] }} · snapshot {{ d[1] }}</b><small>{{ d[2] }}</small></div><span class="rto">{{ d[3] }}</span></li>
+    {%- endfor %}
+   </ol>
+   <p class="note">Sample drill data.</p>
+  </aside>
+ </div>
+ <svg class="ridge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 110 L0 84 L140 62 L230 70 L360 30 L420 44 L520 12 L610 52 L700 40 L820 78 L930 36 L1010 50 L1120 8 L1220 46 L1300 38 L1440 70 L1440 110Z" fill="var(--bg)"/>
+  <path d="M360 30 L420 44 L520 12 L610 52 L700 40 M930 36 L1010 50 L1120 8 L1220 46" fill="none" stroke="#9CC8DA" stroke-width="2" opacity=".6"/>
+ </svg>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap split">
+  <div>
+   <h2>A restore drill, every night, without a person in the loop.</h2>
+   <p class="lead">backdrill works with restic, Kopia and Borg using read-only storage credentials, so the tool that tests your backups can never delete them.</p>
+  </div>
+  {% include "partials/steps.html" %}
+ </div>
+</section>
+
+<section class="band evidence" id="evidence">
+ <div class="wrap ev">
+  <pre aria-label="Excerpt of a signed drill statement"><span class="k">"predicateType"</span>: "https://whitecapsec.com/attestations/restore-drill/v1",
+<span class="k">"subject"</span>: [{ "name": "restic:s3:…#f4b9938b", "digest": { "sha256": "f4b9…e41a" } }],
+<span class="k">"predicate"</span>: {
+  "asset": "orders-db",
+  "slo": { "rpoSeconds": 86400, "rtoSeconds": 2700 },
+  "selection": { "seed": 51873, "candidates": 30 },
+  "drills": [{
+    "pick": "latest", "scope": "full",
+    "checks": [
+      { "type": "manifest", "passed": true },
+      { "type": "postgres", "passed": true },
+      { "type": "entropy",  "passed": true }
+    ],
+    "rtoMet": true, "passed": true
+  }],
+  "verdict": <span class="f">"pass"</span>,
+  "chain": { "sequence": 212, "previous": "sha256:a71d…03bc" }
+}</pre>
+  <div>
+   <h2>Evidence an auditor can check without trusting you.</h2>
+   <p>Every drill leaves a signed statement. Your auditor needs only the public key and a copy of the ledger:</p>
+   <pre class="code"><code>backdrill verify --pubkey runner.pub \
+  --ledger ./evidence --anchors ./anchors</code></pre>
+   <ul>
+    <li>The hash chain shows if a past run was edited or removed.</li>
+    <li>Anchors in write-once storage or Rekor catch deleted recent runs.</li>
+    <li><code>backdrill report</code> turns 90 days of drills into a recovery evidence pack.</li>
+   </ul>
+   <p class="small">Statement excerpt shortened for display.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="research">
+ <div class="wrap">
+  <h2>Backing up is solved. Recovery is not.</h2>
+  <p class="lead">Our research on the backup market, with every figure traced to its source and a published fact-check log.</p>
+  {% include "partials/stats.html" %}
+ </div>
+</section>
+
+<section class="band dark" id="trust">
+ <div class="wrap">
+  <h2>Security tools, held to security standards.</h2>
+  <div class="grid4">
+   <div><h3>Least privilege by default</h3><p>Read-only repository credentials, private 0700 scratch space, restored data treated as hostile.</p></div>
+   <div><h3>Signed releases</h3><p>Static binaries with checksums, signatures, SBOM and build provenance for every tag.</p></div>
+   <div><h3>Open formats</h3><p>The restore-drill and clean-point statement formats are published specs, Apache-2.0.</p></div>
+   <div><h3>Report a vulnerability</h3><p>Our <a href="{{ get_url(path='/trust/') }}">disclosure policy</a> and <a href="{{ get_url(path='.well-known/security.txt', trailing_slash=false) }}">security.txt</a> say how to reach us privately.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lab">
+ <div class="wrap two">
+  <div>
+   <h2>The lab</h2>
+   <p class="lead">whitecapsec labs does security research and builds open tools from it, then builds a community around both.</p>
+   {% set tools = get_section(path="tools/_index.md") %}
+   <ul class="rows">
+    {%- for t in tools.pages %}
+    <li><a href="{{ t.permalink }}"><b>{{ t.title }}</b></a><span class="tag{% if t.extra.status == 'live' %} live{% endif %}">{{ t.extra.status_label }}</span></li>
+    {%- endfor %}
+    <li><b>Next tool</b><span class="tag">In the lab</span></li>
+   </ul>
+  </div>
+  <div>
+   <h2>Learn</h2>
+   {% set learn = get_section(path="learn/_index.md") %}
+   <ul class="rows">
+    {%- for p in learn.pages %}{% if loop.index > 4 %}{% break %}{% endif %}
+    <li><a href="{{ p.permalink }}"><b>{{ p.title }}</b></a><time datetime="{{ p.date }}">{{ p.date | date(format="%b %Y") }}</time></li>
+    {%- endfor %}
+   </ul>
+  </div>
+ </div>
+</section>
+{% endblock content %}

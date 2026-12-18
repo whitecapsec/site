@@ -1,0 +1,29 @@
+base_url = "https://www.whitecapsec.com"
+title = "whitecapsec labs"
+description = "Security research and open-source tools. Home of backdrill, restore CI for backups."
+default_language = "en"
+
+compile_sass = true
+minify_html = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+build_search_index = false
+
+taxonomies = []
+
+[markdown]
+smart_punctuation = true
+external_links_target_blank = false
+external_links_no_referrer = true
+bottom_footnotes = true
+
+[extra]
+github = "https://github.com/whitecapsec"
+backdrill_repo = "https://github.com/whitecapsec/backdrill"
+contact = "info@whitecapsec.com"
+nav = [
+  { name = "Tools", path = "/tools/" },
+  { name = "Research", path = "/research/" },
+  { name = "Trust", path = "/trust/" },
+  { name = "Learn", path = "/learn/" },
+]

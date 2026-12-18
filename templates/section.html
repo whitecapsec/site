@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+ <div class="wrap">
+  <h1>{{ section.title }}</h1>
+  {% if section.description %}<p>{{ section.description }}</p>{% endif %}
+ </div>
+</section>
+<div class="wrap">
+ <div class="prose">
+  {{ section.content | safe }}
+  {% if section.pages %}
+  <ul class="rows">
+   {%- for p in section.pages %}
+   <li><a href="{{ p.permalink }}"><b>{{ p.title }}</b></a>{% if p.extra.status_label %}<span class="tag{% if p.extra.status == 'live' %} live{% endif %}">{{ p.extra.status_label }}</span>{% elif p.date %}<time datetime="{{ p.date }}">{{ p.date | date(format="%b %Y") }}</time>{% endif %}</li>
+   {%- endfor %}
+  </ul>
+  {% endif %}
+ </div>
+</div>
+{% endblock content %}
